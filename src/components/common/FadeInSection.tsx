@@ -1,6 +1,10 @@
-import { useRef } from 'react';
+import { ReactNode, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { FadeInSectionProps } from '@/src/types';
+
+interface FadeInSectionProps {
+  children: ReactNode;
+  className?: string;
+}
 
 const FadeInSection = ({ children, className = '' }: FadeInSectionProps) => {
   const ref = useRef(null);

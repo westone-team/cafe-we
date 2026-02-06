@@ -1,7 +1,10 @@
 import { Instagram, MapPin } from 'lucide-react';
 import { NAV_LINKS } from '@/src/constants';
+import { useSiteData } from '@/src/context/SiteDataContext';
 
 const Header = () => {
+  const { settings } = useSiteData();
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -28,7 +31,9 @@ const Header = () => {
       </nav>
 
       <div className="flex gap-4 md:gap-6 text-black">
-        <Instagram size={22} className="cursor-pointer hover:scale-110 transition-transform" />
+        <a href={settings.instagramUrl} target="_blank" rel="noopener noreferrer">
+          <Instagram size={22} className="cursor-pointer hover:scale-110 transition-transform" />
+        </a>
         <MapPin size={22} className="cursor-pointer hover:scale-110 transition-transform" />
       </div>
     </header>

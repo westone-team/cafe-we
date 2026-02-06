@@ -1,8 +1,11 @@
 import { MapPin, Clock, Phone } from 'lucide-react';
 import FadeInSection from '@/src/components/common/FadeInSection';
-import { CAFE_INFO } from '@/src/constants';
+import { useSiteData } from '@/src/context/SiteDataContext';
 
 const VisitSection = () => {
+  const { getSection } = useSiteData();
+  const visit = getSection('visit_info');
+
   return (
     <section
       id="visit"
@@ -12,10 +15,10 @@ const VisitSection = () => {
         <div className="space-y-16">
           <div className="space-y-4">
             <span className="text-sm font-bold text-[#A05F49] tracking-[0.4em] uppercase">
-              Find Us
+              {visit?.subtitle || 'Find Us'}
             </span>
             <h3 className="text-5xl md:text-6xl font-black text-[#8C3105] tracking-tighter">
-              Visit Us
+              {visit?.title || 'Visit Us'}
             </h3>
           </div>
 
@@ -30,9 +33,9 @@ const VisitSection = () => {
                   Address
                 </p>
                 <p className="text-lg text-[#4A4A4A] font-medium leading-snug">
-                  {CAFE_INFO.address}
+                  {visit?.infoAddress || ''}
                   <br />
-                  <span className="text-sm opacity-60">{CAFE_INFO.addressDetail}</span>
+                  <span className="text-sm opacity-60">{visit?.infoDetailAddress || ''}</span>
                 </p>
               </div>
             </div>
@@ -46,10 +49,8 @@ const VisitSection = () => {
                 <p className="text-xs font-black text-[#8C3105] uppercase tracking-widest mb-2">
                   Open Hours
                 </p>
-                <p className="text-lg text-[#4A4A4A] font-medium leading-snug">
-                  {CAFE_INFO.hours.weekday}
-                  <br />
-                  {CAFE_INFO.hours.weekend}
+                <p className="text-lg text-[#4A4A4A] font-medium leading-snug whitespace-pre-line">
+                  {visit?.infoOpen || ''}
                 </p>
               </div>
             </div>
@@ -64,7 +65,7 @@ const VisitSection = () => {
                   Contact
                 </p>
                 <p className="text-lg text-[#4A4A4A] font-medium leading-snug">
-                  {CAFE_INFO.contact}
+                  {visit?.infoContact || ''}
                   <br />
                   <span className="text-sm text-[#85A514] font-bold">포장 & 예약</span>
                 </p>
